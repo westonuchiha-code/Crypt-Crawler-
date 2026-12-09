@@ -11,7 +11,7 @@
 - 1_stone_blocks, 2_skull_catacomb: from the user's "Dungeon_Map.png" tile sheet.
 - 3_sewer_brick: Modular PSX Sewer Kit (Bricks_NonLooping.png, downscaled).
 - 4_wood_door: from the user's "Doors_Map.png" (left door, squashed to 64x64).
-Check the original packs' licenses before a public release.
+These come from bought packs and are NOT in git (gitignored); see NOTES.md, "Bought textures".
 
 ## enemies/ (the enemy and boss sprites in the game)
 Front-facing frames from two open-source game-art projects, both under the 3-clause BSD licence (commercial use is fine):

@@ -24,6 +24,8 @@ if '--release' in sys.argv:
     page = page.replace('/*@GAME_SCRIPT@*/', ''.join(open(p).read() for p in parts if 'test-pad' not in p))
     open(os.path.join(dist, 'index.html'), 'w').write(page)
     for f in ('assets.js', 'sounds.js', 'three.min.js'): shutil.copy(os.path.join(ROOT, f), dist)
+    if os.path.exists(os.path.join(ROOT, 'tiles.js')): shutil.copy(os.path.join(ROOT, 'tiles.js'), dist)
+    else: print('WARNING: tiles.js missing; the release will use drawn wall textures')
     for f in glob.glob(os.path.join(ROOT, 'music', '*.mp3')): shutil.copy(f, os.path.join(dist, 'music'))
     E = os.path.join(ROOT, 'art', 'enemies')
     with open(os.path.join(dist, 'LICENSES.txt'), 'w') as fh:

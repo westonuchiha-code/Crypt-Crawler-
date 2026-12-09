@@ -3,3 +3,11 @@ dist/
 desktop/game/
 desktop/node_modules/
 desktop/dist/
+
+# bought texture packs and anything made from them: never in git (see CLAUDE.md, NOTES.md "Bought textures")
+art/tiles/
+tiles.js
+# Python install packages and other downloads
+*.whl
+*.zip
+*.bundle

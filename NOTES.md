@@ -96,6 +96,16 @@ measurements behind each change, is in docs/notes-history.md.
 - The boss bar could run into the corner minimap on narrow windows: it now pads itself clear of it. The boss name
   sits on a dark plate so bright skies don't wash it out.
 
+## Bought textures (not in git, since 2026-12-09)
+The wall, floor and door tiles in art/tiles/ are cut from (or recoloured from) the owner's bought packs ("Dungeon_Map.png",
+"Doors_Map.png", Modular PSX Sewer Kit). Bought packs may not be committed (CLAUDE.md), so art/tiles/ and the generated
+tiles.js are gitignored. tools/pack_assets.py writes window.TILES to tiles.js; index.html loads it before assets.js.
+Without it the game still runs, with the drawn fallback textures (tools/live.py passes either way).
+A fresh clone has no tiles: get them back from the owner's copy (art-tiles zip) into art/tiles/, or from git history:
+`git archive e34eb04 art/tiles | tar -x` (they were committed before this rule). Then run tools/pack_assets.py.
+When publishing the artifact or building a release, include tiles.js (tools/build.py --release copies it if present).
+Do not commit them again.
+
 ## Known gaps
 - Never heard or hand-played by the person who wrote most of it: sound choices, music choices, weapon feel, boss feel,
   controller feel are all unverified by a human.
